@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b3a67">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>VDE Prüfprotokoll</title>
+</head>
+<body>
+<header>
+  <h1>Elektro-Prüfprotokoll</h1>
+  <p>DIN VDE 0100-600 / DIN VDE 0105-100 / DGUV V3</p>
+</header>
+<main id="appMain">
+  <section class="card">
+    <div class="titleRow"><h2>⚙️ Einstellungen / Firmendaten</h2><button class="secondary" onclick="toggleSettings()">Ein-/ausklappen</button></div>
+    <div id="settingsPanel">
+      <p class="hint">Diese Daten werden lokal gespeichert und im PDF automatisch in der Fußzeile jeder Seite ausgegeben.</p>
+      <div class="grid">
+        <label>Firmenlogo<input id="firmLogo" type="file" accept="image/*"></label>
+        <label>Firmenname<input id="firmName" value="Schaaf-Elektro GmbH"></label>
+        <label>Straße / Hausnummer<input id="firmStreet" value="Dresdner Str. 30b"></label>
+        <label>PLZ / Ort<input id="firmCity" value="04720 Döbeln"></label>
+        <label>Telefon<input id="firmTel" value="03431 / 717830"></label>
+        <label>Fax<input id="firmFax" value="03431 / 717839"></label>
+        <label>Mobil<input id="firmMobile" value="0160 / 90867501"></label>
+        <label>E-Mail<input id="firmEmail" value="b.spallek@schaaf-elektro.de"></label>
+        <label>Geschäftsführer<input id="firmCEO" value="Steffen Scheer, Torsten Schaaf"></label>
+        <label>Registergericht<input id="firmCourt" value="Amtsgericht Chemnitz"></label>
+        <label>HRB<input id="firmHRB" value="HRB 103539"></label>
+        <label>Prüfer Standard<input id="defaultPruefer" placeholder="Name Prüfer"></label>
+      </div>
+      <div id="logoPreview" class="logoPreview"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Allgemeine Angaben</h2>
+    <div class="grid">
+      <label>Auftraggeber<input id="kunde"></label>
+      <label>Objekt / Anlage<input id="objekt"></label>
+      <label>Adresse<input id="adresse"></label>
+      <label>Prüfdatum<input id="datum" type="date"></label>
+      <label>Prüfer<input id="pruefer"></label>
+      <label>Firma<input id="firma"></label>
+      <label>Netzform<select id="netzform"><option>TN-S</option><option>TN-C-S</option><option>TN-C</option><option>TT</option><option>IT</option></select></label>
+      <label>Nennspannung<input id="spannung" value="230/400 V"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="erst"> Erstprüfung</label>
+      <label><input type="checkbox" id="wieder"> Wiederholungsprüfung</label>
+      <label><input type="checkbox" id="aenderung"> Änderung/Erweiterung</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Besichtigen & Erproben</h2>
+    <div id="checks"></div>
+  </section>
+
+  <section class="card">
+    <div class="titleRow"><h2>Messstruktur</h2><button onclick="addUv()">+ UV</button></div>
+    <p class="hint">Aufbau: Unterverteilung → optional FI/RCD → Sicherungen/Stromkreise. Stromkreise können auch ohne FI direkt in der UV angelegt werden.</p>
+    <div id="uvs"></div>
+  </section>
+
+  <section class="card summary">
+    <h2>Automatische Gesamtbewertung</h2>
+    <div id="overall" class="overall neutral">Noch keine Bewertung</div>
+    <ul id="overallList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Prüfgerät</h2>
+    <div class="grid">
+      <label>Hersteller<input id="gHersteller"></label>
+      <label>Typ<input id="gTyp"></label>
+      <label>Seriennummer<input id="gSerie"></label>
+      <label>Kalibrierung gültig bis<input id="gKal" type="date"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Mängel / Hinweise</h2>
+    <textarea id="maengel" placeholder="Mängel, Hinweise, Nacharbeiten..."></textarea>
+    <label class="photo">Fotos hinzufügen<input id="fotos" type="file" accept="image/*" multiple></label>
+    <div id="preview"></div>
+  </section>
+
+  <section class="card">
+    <h2>Unterschrift Prüfer</h2>
+    <canvas id="sig" width="700" height="220"></canvas>
+    <button onclick="clearSig()">Unterschrift löschen</button>
+  </section>
+
+  <section class="card result">
+    <h2>Ergebnis</h2>
+    <select id="ergebnis"><option>Anlage ist in Ordnung</option><option>Anlage ist mit Mängeln betriebsbereit</option><option>Anlage ist nicht betriebsbereit</option></select>
+    <label>Nächste Prüfung empfohlen bis<input id="next" type="date"></label>
+  </section>
+
+  <div class="actions">
+    <button onclick="saveData(true)">Speichern</button>
+    <button onclick="preparePrint();window.print()">PDF / Drucken</button>
+    <button class="danger" onclick="resetData()">Alles löschen</button>
+  </div>
+</main>
+<div id="printReport" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>

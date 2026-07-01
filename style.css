@@ -1,0 +1,35 @@
+:root{--bg:#f4f7fb;--card:#fff;--primary:#0b3a67;--accent:#1976d2;--border:#d6dee8;--text:#1f2933;--muted:#66788a;--danger:#b00020;--ok:#0b7a3b;--warn:#9a6500}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,var(--primary),#155f9f);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 18px}h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.9}main{padding:14px;max-width:1000px;margin:auto}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(20,40,70,.08)}h2{font-size:21px;margin:0 0 14px;color:var(--primary)}h3{font-size:18px;margin:0;color:var(--primary)}h4{font-size:16px;margin:0;color:#123}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}input,select,textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px;font-size:16px;background:white;color:var(--text)}textarea{min-height:110px}button{border:0;border-radius:12px;background:var(--accent);color:white;padding:10px 14px;font-size:15px;font-weight:700}button.secondary{background:#e8eef6;color:var(--primary)}button.danger{background:var(--danger)}button.small{padding:7px 10px;font-size:13px}.titleRow,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.checks{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.checks label{flex-direction:row;align-items:center;color:var(--text)}.checkrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}.checkrow label{flex-direction:row;align-items:center;color:var(--text)}.uv{border:2px solid #c8daed;border-radius:16px;padding:12px;margin:12px 0;background:#f8fbff}.rcd{border:1px solid #bcd3ea;border-radius:14px;padding:12px;margin:12px 0;background:#fff}.circuits{margin-top:8px}.circuit{border:1px solid var(--border);border-radius:14px;padding:10px;margin:10px 0;background:#fff}.subhead{font-size:13px;color:var(--muted);margin:8px 0}.status{margin-top:10px;border-radius:12px;padding:10px;font-weight:700}.status.ok,.overall.ok{background:#e8f6ee;color:var(--ok)}.status.bad,.overall.bad{background:#fdebee;color:var(--danger)}.status.warn,.overall.warn{background:#fff5df;color:var(--warn)}.status.neutral,.overall.neutral{background:#edf2f7;color:#425466}.details{font-size:13px;font-weight:500;margin:6px 0 0;padding-left:20px}.overall{border-radius:14px;padding:14px;font-weight:800}.hint{color:var(--muted);font-size:14px}.photo input{display:none}.photo{display:inline-flex;background:#eef4fb;color:var(--primary);border-radius:12px;padding:12px;margin-top:10px;font-weight:700}#preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#preview img{width:90px;height:90px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}canvas{width:100%;border:1px solid var(--border);border-radius:14px;background:white;touch-action:none}.actions{position:sticky;bottom:0;background:rgba(244,247,251,.92);backdrop-filter:blur(10px);display:flex;gap:8px;justify-content:center;padding:10px;z-index:5}@media(max-width:520px){.titleRow,.row{align-items:stretch;flex-direction:column}.titleRow button,.row button{width:100%}.checkrow{grid-template-columns:1fr}.actions{flex-wrap:wrap}.actions button{flex:1 1 45%}}@media print{header,.actions,button,.photo{display:none!important}body{background:white}.card,.uv,.rcd,.circuit{box-shadow:none;break-inside:avoid}input,select,textarea{border:0;padding:2px}.status{border:1px solid #ddd}}
+
+/* Druck/PDF-Protokoll */
+#printReport{display:none}
+.sigBox{height:90px;border:1px solid #222;border-radius:4px;margin-top:6px}
+@media print{
+  @page{size:A4;margin:12mm}
+  #appMain,header{display:none!important}
+  #printReport{display:block!important;color:#111;font-family:Arial,sans-serif;font-size:11px}
+  #printReport h1{font-size:20px;margin:0 0 3px;color:#000}
+  #printReport h2{font-size:15px;margin:14px 0 6px;color:#000;border-bottom:1px solid #444;padding-bottom:3px}
+  #printReport h3{font-size:13px;margin:10px 0 4px;color:#000}
+  #printReport p{margin:3px 0}
+  #printReport table{width:100%;border-collapse:collapse;margin:4px 0 10px;break-inside:auto}
+  #printReport th,#printReport td{border:1px solid #555;padding:4px;vertical-align:top;text-align:left}
+  #printReport th{background:#eee;font-weight:700}
+  #printReport .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #printReport .box{border:1px solid #555;padding:6px;margin-bottom:8px;break-inside:avoid}
+  #printReport .ok{color:#0b7a3b;font-weight:700}
+  #printReport .bad{color:#b00020;font-weight:700}
+  #printReport .warn{color:#9a6500;font-weight:700}
+  #printReport .signatures{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;break-inside:avoid}
+  #printReport .sigImg{height:90px;border:1px solid #222;display:flex;align-items:center;justify-content:center}
+  #printReport .sigImg img{max-width:100%;max-height:88px}
+  #printReport .smalltxt{font-size:10px;color:#333}
+}
+.logoPreview img{max-width:160px;max-height:80px;margin-top:10px;border:1px solid var(--border);border-radius:10px;background:white;padding:6px}
+@media print{
+  #printReport{padding-bottom:24mm}
+  #printReport .printHeader{display:grid;grid-template-columns:90px 1fr 140px;gap:10px;align-items:start;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:8px}
+  #printReport .printHeader img{max-width:85px;max-height:55px}
+  #printReport .footerSpace{height:16mm}
+  #printReport .pdfFooter{position:fixed;left:0;right:0;bottom:0;border-top:1px solid #333;padding-top:3mm;font-size:9px;background:white;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:5mm;line-height:1.25}
+  #printReport .pdfFooter b{font-size:9px}
+}
